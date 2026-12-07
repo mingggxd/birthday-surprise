@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" class="scroll-locked">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,9 +9,20 @@
 <style>
 :root{--night:#070b20;--blue:#172b61;--ice:#cfe7ff;--lav:#c5b9ff;--gold:#ffe4a3;--white:#f7f7ff}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body.scroll-locked{overflow:hidden!important;overscroll-behavior:none;touch-action:none}
-html.scroll-locked{overflow:hidden!important;overscroll-behavior:none}
+html{scroll-behavior:auto}
+html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
+.page{display:none!important;min-height:100svh;height:100svh;padding:36px 22px;overflow-y:auto;align-items:center;justify-content:center}
+.page.active{display:flex!important}
+.page .wrap{padding:28px 0 36px}
+.page-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px auto 0}
+.page-nav .btn{min-width:145px}
+.five-balls-grid{width:min(620px,100%);margin:28px auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:center;justify-items:center}
+.five-ball{width:100%;max-width:145px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 18px #8db8ff45);animation:ballFloat 3.2s ease-in-out infinite}
+.five-ball:nth-child(1),.five-ball:nth-child(4){grid-column:2 / span 2}
+.five-ball:nth-child(2),.five-ball:nth-child(5){grid-column:4 / span 2}
+.five-ball:nth-child(3){grid-column:3 / span 2}
+.five-ball:nth-child(2){animation-delay:-.7s}.five-ball:nth-child(3){animation-delay:-1.4s}.five-ball:nth-child(4){animation-delay:-2.1s}.five-ball:nth-child(5){animation-delay:-2.8s}
+@keyframes ballFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b2d64 0%,#0a102b 45%,#050713 100%);color:var(--white);font-family:ui-sans-serif,system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:hidden}
 button{font:inherit}
 #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -61,7 +72,7 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 .reveal{animation:rise .8s both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 #toast{min-height:28px;color:var(--gold);font-size:.95rem}
-@media(max-width:650px){section{min-height:auto;padding:78px 20px}.hero{min-height:100svh}.cards{grid-template-columns:1fr}.card{text-align:center}.ticket{grid-template-columns:1fr}.ticket-side{writing-mode:horizontal-tb;border-left:0;border-top:1px dashed #8daeff88}.ticket-main{padding:22px}.letter{padding:24px}.subtitle{letter-spacing:.04em}}
+@media(max-width:650px){.page{min-height:100svh;height:100svh;padding:22px 18px}.hero{min-height:100svh}.cards{grid-template-columns:1fr;gap:10px}.card{text-align:center;padding:16px}.ticket{grid-template-columns:1fr}.ticket-side{writing-mode:horizontal-tb;border-left:0;border-top:1px dashed #8daeff88}.ticket-main{padding:22px}.letter{padding:24px}.subtitle{letter-spacing:.04em}.five-balls-grid{gap:10px;margin:22px auto}.five-ball{max-width:110px}.page-nav{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
 /* 第一頁：星空藍 VIP 演唱會門票 */
@@ -97,10 +108,10 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 
 </style>
 </head>
-<body class="scroll-locked">
+<body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <main>
-<section class="hero" id="home">
+<section class="hero page active" id="home">
 <div class="glow"></div>
 <div class="wrap hero-ticket-wrap">
 <div class="eyebrow hero-eyebrow">A GIFT CRAFTED FOR YOU</div>
@@ -128,7 +139,7 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 </div>
 </section>
 
-<section id="ticket">
+<section class="page" id="ticket">
 <div class="wrap">
 <div class="eyebrow">Your special night</div>
 <h2>今晚，妳是主角</h2>
@@ -144,10 +155,28 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 </div>
 <button class="btn" id="wishBtn" style="margin-top:25px">領取一份生日祝福 ✧</button>
 <p id="wishText" class="hidden" aria-live="polite">希望妳的 21 歲，可以勇敢追逐你想要夢，對自己有更多的自信。</p>
+<div class="page-nav"><button class="btn page-next" type="button" data-next="five-balls">下一頁：五月天五球 →</button></div>
 </div>
 </section>
 
-<section id="moments">
+<section class="page" id="five-balls">
+<div class="wrap">
+<div class="eyebrow">MAYDAY · FIVE BALLS</div>
+<h2>把星光送給妳</h2>
+<p>五顆熟悉的星光，陪妳走進這場專屬的生日演唱會。</p>
+<div class="five-balls-grid" aria-label="五月天五球圖片">
+  <img class="five-ball" src="images/ball-1.png" alt="五月天五球圖片 1">
+  <img class="five-ball" src="images/ball-2.png" alt="五月天五球圖片 2">
+  <img class="five-ball" src="images/ball-3.png" alt="五月天五球圖片 3">
+  <img class="five-ball" src="images/ball-4.png" alt="五月天五球圖片 4">
+  <img class="five-ball" src="images/ball-5.png" alt="五月天五球圖片 5">
+</div>
+<p class="hint">圖片請放在 GitHub 專案的 images 資料夾，檔名依序為 ball-1.png 至 ball-5.png。</p>
+<div class="page-nav"><button class="btn page-prev" type="button" data-prev="ticket">← 上一頁</button><button class="btn page-next" type="button" data-next="moments">下一頁：生日祝福 →</button></div>
+</div>
+</section>
+
+<section class="page" id="moments">
 <div class="wrap">
 <div class="eyebrow">A little wish list</div>
 <h2>送給 21 歲的妳</h2>
@@ -157,16 +186,26 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 <article class="card"><div class="num">☾ 02</div><h3>溫柔的日常</h3><p>忙碌的時候我會替妳加油，疲憊的時候也記得好好照顧自己。</p></article>
 <article class="card"><div class="num">☆ 03</div><h3>閃閃發光</h3><p>希望新的一歲可以為你帶來新的風景，也讓妳發現更多自己值得被喜歡的地方。</p></article>
 </div>
+<div class="page-nav"><button class="btn page-prev" type="button" data-prev="five-balls">← 上一頁</button><button class="btn page-next" type="button" data-next="cake">下一頁：吹蠟燭許願 →</button></div>
+</div>
+</section>
+
+<section class="page" id="cake">
+<div class="wrap">
+<div class="eyebrow">MAKE A WISH</div>
+<h2>為 21 歲許下一個願望</h2>
+<p>閉上眼睛，許下心裡的願望，再點擊蛋糕吹熄蠟燭。</p>
 <button class="btn" id="cakeBtn">點一下蛋糕，許個願望</button>
-<div class="cake" id="cake" role="button" tabindex="0" aria-label="點擊吹熄生日蠟燭">
+<div class="cake" id="cakeArt" aria-hidden="true">
 <div class="candle"><div class="flame" id="flame"></div></div>
 <div class="cake-top"></div><div class="cake-body"></div>
 </div>
 <div id="toast" aria-live="polite">21 歲的願望，準備好了嗎？</div>
+<div class="page-nav"><button class="btn page-prev" type="button" data-prev="moments">← 上一頁</button><button class="btn page-next" type="button" data-next="letter">下一頁：生日信 →</button></div>
 </div>
 </section>
 
-<section id="letter">
+<section class="page" id="letter">
 <div class="wrap">
 <div class="eyebrow">One last little surprise</div>
 <h2>有幾句話，想送給妳</h2>
@@ -188,6 +227,7 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 <div class="signature">願妳一直有光，也一直有歌。<br>—蘇乙銘</div>
 </div>
 <p style="font-size:.85rem;margin-top:24px">願妳的下一段旅程，也有滿天星光。</p>
+<div class="page-nav"><button class="btn page-prev" type="button" data-prev="cake">← 回到蛋糕</button><button class="btn" id="restartBtn" type="button">重新開始 ↻</button></div>
 </div>
 </section>
 </main>
@@ -249,7 +289,7 @@ function onYouTubeIframeAPIReady() {
       onReady: function () {
         playerReady = true;
         setMusicStatus('正在嘗試自動播放《一顆蘋果》…', false);
-        if (musicStarted) playSong('apple');
+        if (musicStarted) playSong(desiredSong || 'apple');
       },
       onStateChange: function (event) {
         if (event.data === YT.PlayerState.PLAYING) {
@@ -291,53 +331,47 @@ function onYouTubeIframeAPIReady() {
   tag.onerror = function () { setMusicStatus('YouTube API 載入失敗，請檢查網路', false); };
   document.head.appendChild(tag);
 })();
+function showPage(pageId) {
+  const target = document.getElementById(pageId);
+  if (!target || !target.classList.contains('page')) return;
+  document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+  target.classList.add('active');
+  target.scrollTop = 0;
+  // 到達蛋糕頁時切換到阿信的生日歌；YouTube 仍可能受瀏覽器自動播放規則影響。
+  if (pageId === 'cake' && musicStarted && !birthdaySongStarted) playSong('birthday');
+}
+document.querySelectorAll('.page-next').forEach(button => {
+  button.addEventListener('click', () => showPage(button.dataset.next));
+});
+document.querySelectorAll('.page-prev').forEach(button => {
+  button.addEventListener('click', () => showPage(button.dataset.prev));
+});
+document.getElementById('restartBtn').addEventListener('click', () => {
+  birthdaySongStarted = false;
+  showPage('home');
+});
 document.getElementById('startBtn').addEventListener('click', function () {
   const inviteCard = this;
   if (inviteCard.classList.contains('flipping')) return;
-  // 若瀏覽器阻擋載入時的自動播放，點擊卡片會以使用者手勢再次啟動音樂。
+  // 點擊 VIP 門票是使用者操作，並再次嘗試啟動《一顆蘋果》。
   musicStarted = true;
+  birthdaySongStarted = false;
   desiredSong = 'apple';
   playSong('apple');
   inviteCard.classList.add('flipping');
   window.setTimeout(function () {
-    // 動畫結束後才解除捲動鎖定，並帶到下一個區段。
-    document.documentElement.classList.remove('scroll-locked');
-    document.body.classList.remove('scroll-locked');
-    document.getElementById('ticket').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showPage('ticket');
+    inviteCard.classList.remove('flipping');
   }, 950);
 });
 
-// 第一頁尚未點擊前，阻止滑鼠滾輪、觸控滑動與翻頁按鍵往下瀏覽。
-window.addEventListener('wheel', function (event) {
-  if (document.documentElement.classList.contains('scroll-locked')) event.preventDefault();
-}, { passive: false });
-window.addEventListener('touchmove', function (event) {
-  if (document.documentElement.classList.contains('scroll-locked')) event.preventDefault();
-}, { passive: false });
-window.addEventListener('keydown', function (event) {
-  if (!document.documentElement.classList.contains('scroll-locked')) return;
-  const scrollKeys = ['ArrowDown', 'PageDown', ' ', 'End'];
-  if (scrollKeys.includes(event.key) && !(event.target instanceof HTMLButtonElement && event.key === ' ')) {
-    event.preventDefault();
-  }
-}, { passive: false });
-if ('IntersectionObserver' in window) {
-  const cakeObserver = new IntersectionObserver(function (entries) {
-    for (const entry of entries) {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.28 && musicStarted && !birthdaySongStarted) {
-        playSong('birthday');
-        cakeObserver.disconnect();
-        break;
-      }
-    }
-  }, { threshold: [0.28, 0.45] });
-  cakeObserver.observe(document.getElementById('cake'));
-}
+// 網站採用單頁畫面切換；使用者必須點擊「下一頁」才會進入下一個畫面。
+// 生日歌曲由 showPage("cake") 在切換到蛋糕頁時啟動。
 
 document.getElementById('wishBtn').addEventListener('click',()=>{const el=document.getElementById('wishText');el.classList.remove('hidden');el.classList.add('reveal');document.getElementById('wishBtn').textContent='祝福已送達 ✧';});
 let wished=false;
 function makeWish(){if(musicStarted&&!birthdaySongStarted)playSong('birthday');if(wished)return;wished=true;document.getElementById('flame').style.display='none';document.getElementById('toast').textContent='願望已經送往星空。希望妳之後都可以平安、快樂，可以更加做自己想要做的事。';for(let i=0;i<36;i++){const s=document.createElement('span');s.textContent=['✦','✧','⋆','·'][i%4];s.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${25+Math.random()*55}vh;color:${i%2?'#cfe7ff':'#ffe4a3'};font-size:${12+Math.random()*20}px;pointer-events:none;z-index:5;animation:rise 1.8s ease-out forwards`;document.body.appendChild(s);setTimeout(()=>s.remove(),1900)}}
-document.getElementById('cakeBtn').addEventListener('click',makeWish);document.getElementById('cake').addEventListener('click',makeWish);document.getElementById('cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();makeWish()}});
+document.getElementById('cakeBtn').addEventListener('click',makeWish);
 document.getElementById('openLetter').addEventListener('click',()=>{const card=document.getElementById('letterCard');card.classList.remove('hidden');card.classList.add('reveal');document.getElementById('openLetter').textContent='這份祝福，送給妳';});
 </script>
 </body>
