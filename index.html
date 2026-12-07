@@ -16,8 +16,8 @@ html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 .page .wrap{padding:28px 0 36px}
 .page-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px auto 0}
 .page-nav .btn{min-width:145px}
-.five-balls-grid{width:min(620px,100%);margin:28px auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:center;justify-items:center}
-.five-ball{width:100%;max-width:145px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 18px #8db8ff45);animation:ballFloat 3.2s ease-in-out infinite}
+.five-balls-grid{width:min(440px,100%);margin:18px auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:center;justify-items:center}
+.five-ball{width:100%;max-width:100px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 12px #8db8ff45);animation:ballFloat 3.2s ease-in-out infinite}
 .five-ball:nth-child(1),.five-ball:nth-child(4){grid-column:2 / span 2}
 .five-ball:nth-child(2),.five-ball:nth-child(5){grid-column:4 / span 2}
 .five-ball:nth-child(3){grid-column:3 / span 2}
@@ -72,7 +72,7 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 .reveal{animation:rise .8s both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 #toast{min-height:28px;color:var(--gold);font-size:.95rem}
-@media(max-width:650px){.page{min-height:100svh;height:100svh;padding:22px 18px}.hero{min-height:100svh}.cards{grid-template-columns:1fr;gap:10px}.card{text-align:center;padding:16px}.ticket{grid-template-columns:1fr}.ticket-side{writing-mode:horizontal-tb;border-left:0;border-top:1px dashed #8daeff88}.ticket-main{padding:22px}.letter{padding:24px}.subtitle{letter-spacing:.04em}.five-balls-grid{gap:10px;margin:22px auto}.five-ball{max-width:110px}.page-nav{margin-top:20px}}
+@media(max-width:650px){.page{min-height:100svh;height:100svh;padding:22px 18px}.hero{min-height:100svh}.cards{grid-template-columns:1fr;gap:10px}.card{text-align:center;padding:16px}.ticket{grid-template-columns:1fr}.ticket-side{writing-mode:horizontal-tb;border-left:0;border-top:1px dashed #8daeff88}.ticket-main{padding:22px}.letter{padding:24px}.subtitle{letter-spacing:.04em}.five-balls-grid{width:min(330px,100%);gap:6px;margin:14px auto}.five-ball{max-width:72px}.page-nav{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
 /* 第一頁：星空藍 VIP 演唱會門票 */
@@ -165,13 +165,13 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 <h2>把星光送給妳</h2>
 <p>五顆熟悉的星光，陪妳走進這場專屬的生日演唱會。</p>
 <div class="five-balls-grid" aria-label="五月天五球圖片">
-<img src="ball-1.png" alt="五月天五球1">
-<img src="ball-2.png" alt="五月天五球2">
-<img src="ball-3.png" alt="五月天五球3">
-<img src="ball-4.png" alt="五月天五球4">
-<img src="ball-5.png" alt="五月天五球5">
+  <img class="five-ball" src="ball-1.png" alt="五月天五球圖片 1">
+  <img class="five-ball" src="ball-2.png" alt="五月天五球圖片 2">
+  <img class="five-ball" src="ball-3.png" alt="五月天五球圖片 3">
+  <img class="five-ball" src="ball-4.png" alt="五月天五球圖片 4">
+  <img class="five-ball" src="ball-5.png" alt="五月天五球圖片 5">
 </div>
-<p class="hint">圖片請放在 GitHub 專案的 images 資料夾，檔名依序為 ball-1.png 至 ball-5.png。</p>
+<p class="hint">五球圖片與 index.html 放在同一層，檔名為 ball-1.png 至 ball-5.png。</p>
 <div class="page-nav"><button class="btn page-prev" type="button" data-prev="ticket">← 上一頁</button><button class="btn page-next" type="button" data-next="moments">下一頁：生日祝福 →</button></div>
 </div>
 </section>
