@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d25">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>12.18｜麻糬的星空演唱會</title>
+<style>
+:root{--night:#070b20;--blue:#172b61;--ice:#cfe7ff;--lav:#c5b9ff;--gold:#ffe4a3;--white:#f7f7ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b2d64 0%,#0a102b 45%,#050713 100%);color:var(--white);font-family:ui-sans-serif,system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:hidden}
+button{font:inherit}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+section{min-height:88vh;padding:90px 22px;display:flex;align-items:center;justify-content:center}
+.wrap{width:min(900px,100%);margin:auto;text-align:center}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.75rem;color:var(--ice)}
+h1{font-size:clamp(2.6rem,9vw,6.8rem);line-height:1.04;letter-spacing:.04em;margin:20px 0}
+h2{font-size:clamp(1.9rem,5vw,3.3rem);margin:14px 0 18px}
+p{line-height:1.95;color:#d9e2ff;font-size:1.04rem}
+.hero{min-height:100svh;position:relative}
+.glow{width:min(440px,80vw);aspect-ratio:1;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-53%);background:radial-gradient(circle,#5e83ff26 0%,#a0baff0d 45%,transparent 70%);filter:blur(10px)}
+.hero .wrap{position:relative}
+.date{font-size:clamp(1rem,3vw,1.4rem);letter-spacing:.35em;color:var(--gold)}
+.subtitle{font-size:clamp(1rem,2.8vw,1.3rem);letter-spacing:.12em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #d8e4ff9c;color:white;background:#ffffff0d;padding:14px 24px;border-radius:999px;cursor:pointer;transition:.25s;text-decoration:none;backdrop-filter:blur(8px)}
+.btn:hover{background:#ffffff20;transform:translateY(-2px);box-shadow:0 0 30px #8caeff22}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.hint{font-size:.85rem;color:#9eafd9;margin-top:18px}
+.ticket{max-width:650px;margin:28px auto 0;display:grid;grid-template-columns:1fr auto;border:1px solid #8daeff88;border-radius:18px;overflow:hidden;text-align:left;background:linear-gradient(135deg,#ffffff0d,#6c87ff0a);box-shadow:0 18px 70px #0003}
+.ticket-main{padding:28px}
+.ticket-side{display:flex;align-items:center;justify-content:center;padding:22px;border-left:1px dashed #8daeff88;writing-mode:vertical-rl;letter-spacing:.25em;color:var(--gold)}
+.ticket h3{margin:8px 0;font-size:1.55rem}
+.ticket small{color:#b9c9f3;letter-spacing:.1em}
+.pill{display:inline-block;padding:6px 11px;border:1px solid #8daeff66;border-radius:99px;font-size:.76rem;color:#d9e4ff;margin:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
+.card{padding:24px 18px;border:1px solid #8daeff44;border-radius:18px;background:#ffffff08;text-align:left}
+.card .num{font-size:1.8rem;color:var(--gold)}
+.card h3{margin:10px 0}
+.card p{font-size:.93rem;margin-bottom:0}
+.cake{width:190px;height:150px;margin:32px auto 25px;position:relative;cursor:pointer;filter:drop-shadow(0 0 28px #819bff22);transition:.2s}
+.cake:hover{transform:translateY(-4px)}
+.cake-top{position:absolute;left:18px;right:18px;top:48px;height:35px;border-radius:50%;background:#f6d9e6;border:3px solid #fff0f5}
+.cake-body{position:absolute;left:18px;right:18px;top:64px;height:65px;border-radius:0 0 22px 22px;background:linear-gradient(90deg,#e9b8d0,#fff0f5,#dca6c3);border-bottom:7px solid #f9dbe8}
+.cake-body:before{content:"";position:absolute;top:0;left:0;right:0;height:16px;background:radial-gradient(ellipse at 20% 0,#fff 0 8px,transparent 9px),radial-gradient(ellipse at 50% 0,#fff 0 8px,transparent 9px),radial-gradient(ellipse at 80% 0,#fff 0 8px,transparent 9px)}
+.candle{position:absolute;top:12px;left:calc(50% - 4px);width:8px;height:43px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 6px,#8bb9ff 6px 12px)}
+.flame{position:absolute;top:-9px;left:-5px;width:18px;height:22px;background:radial-gradient(ellipse at 50% 65%,#fff8c9 0 25%,#ffd36a 50%,#ff9b57 70%,transparent 72%);border-radius:60% 40% 60% 40%;animation:flicker .8s infinite alternate;filter:drop-shadow(0 0 9px #ffd36a)}
+@keyframes flicker{to{transform:rotate(7deg) scale(.9);opacity:.8}}
+.letter{max-width:680px;margin:25px auto 0;text-align:left;padding:clamp(24px,5vw,44px);border:1px solid #d9c9ff55;border-radius:20px;background:linear-gradient(145deg,#fffefa12,#aabfff08);box-shadow:0 20px 70px #0003}
+.letter p{white-space:pre-line}
+.signature{text-align:right;color:var(--gold);margin-top:24px}
+#musicDock{position:fixed;right:14px;bottom:14px;z-index:10;width:232px;padding:10px;border:1px solid #8daeff66;border-radius:14px;background:rgba(5,10,30,.9);backdrop-filter:blur(12px);box-shadow:0 8px 30px #0005;font-size:.78rem}
+.music-label{display:flex;align-items:center;gap:7px;margin-bottom:7px;color:#d9e2ff;min-height:18px}
+.music-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#8292c0}
+#musicDock.playing .music-dot{background:#ffe4a3;box-shadow:0 0 10px #ffe4a3}
+#ytPlayer{width:200px;height:200px;overflow:hidden;border-radius:8px;background:#090d20}
+#ytPlayer iframe{width:200px;height:200px;border:0}
+.music-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.music-actions button,.music-actions a{font:inherit;color:#f7f7ff;background:#ffffff12;border:1px solid #8daeff55;border-radius:999px;padding:6px 9px;text-decoration:none;cursor:pointer}
+.music-actions a{color:#cfe7ff}
+@media(max-width:650px){#musicDock{right:8px;bottom:8px;width:220px;padding:8px}.music-actions button,.music-actions a{padding:5px 7px;font-size:.72rem}}
+footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
+.hidden{display:none!important}
+.reveal{animation:rise .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+#toast{min-height:28px;color:var(--gold);font-size:.95rem}
+@media(max-width:650px){section{min-height:auto;padding:78px 20px}.hero{min-height:100svh}.cards{grid-template-columns:1fr}.card{text-align:center}.ticket{grid-template-columns:1fr}.ticket-side{writing-mode:horizontal-tb;border-left:0;border-top:1px dashed #8daeff88}.ticket-main{padding:22px}.letter{padding:24px}.subtitle{letter-spacing:.04em}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="musicDock" aria-live="polite" aria-label="生日背景音樂">
+  <div class="music-label"><span class="music-dot"></span><span id="musicStatus">音樂尚未開始</span></div>
+  <div id="ytPlayer" aria-label="YouTube 音樂播放器"></div>
+  <div class="music-actions">
+    <button type="button" id="musicToggle" aria-label="播放或暫停音樂">▶ 播放</button>
+    <a id="songLink" href="https://www.youtube.com/watch?v=xBlJz-HvyAU" target="_blank" rel="noopener">在 YouTube 開啟</a>
+  </div>
+</div>
+<main>
+<section class="hero" id="home">
+<div class="glow"></div>
+<div class="wrap">
+<div class="eyebrow">A gift crafted for you</div>
+<div class="date">DECEMBER · 18</div>
+<h1>今晚的星光<br><span style="color:var(--ice)">為妳而亮</span></h1>
+<p class="subtitle">給即將迎接 21 歲的妳，一場小小的星空演唱會。</p>
+<button class="btn" id="startBtn">✦ 開啟生日驚喜 <span aria-hidden="true">→</span></button>
+<div class="hint">建議打開聲音，但這份驚喜不需要音樂也能完整體驗。</div>
+</div>
+</section>
+
+<section id="ticket">
+<div class="wrap">
+<div class="eyebrow">Your special night</div>
+<h2>今晚，妳是主角</h2>
+<p>把日常暫時放在一旁，來到這片只屬於生日的星空。<br>希望妳在新的一歲，依然有喜歡的歌、有期待的事，也有讓自己發光的時刻。</p>
+<div class="ticket reveal">
+<div class="ticket-main">
+<small>ONE NIGHT · THREE WISH</small>
+<h3>姓名:柯欣嫻</h3>
+<div class="pill">12/18</div><div class="pill">21 YEARS OLD</div><div class="pill">VIP</div>
+<p style="margin:15px 0 0">入場禮：一整年的好心情 <br>限定節目：願望、勇氣，以及更多值得期待的明天。</p>
+</div>
+<div class="ticket-side">HAPPY BIRTHDAY</div>
+</div>
+<button class="btn" id="wishBtn" style="margin-top:25px">領取一份生日祝福 ✧</button>
+<p id="wishText" class="hidden" aria-live="polite">希望妳的 21 歲，可以勇敢追逐你想要夢，對自己有更多的自信。</p>
+</div>
+</section>
+
+<section id="moments">
+<div class="wrap">
+<div class="eyebrow">A little wish list</div>
+<h2>送給 21 歲的妳</h2>
+<p>不只今天，希望往後的日子也能有這些小小的美好。</p>
+<div class="cards">
+<article class="card"><div class="num">✦ 01</div><h3>喜歡的事</h3><p>希望妳一直保有熱愛，想幹嘛時就可以幹嘛，不用在意其他人的眼光跟批評。</p></article>
+<article class="card"><div class="num">☾ 02</div><h3>溫柔的日常</h3><p>忙碌的時候我會替妳加油，疲憊的時候也記得好好照顧自己。</p></article>
+<article class="card"><div class="num">☆ 03</div><h3>閃閃發光</h3><p>希望新的一歲可以為你帶來新的風景，也讓妳發現更多自己值得被喜歡的地方。</p></article>
+</div>
+<button class="btn" id="cakeBtn">點一下蛋糕，許個願望</button>
+<div class="cake" id="cake" role="button" tabindex="0" aria-label="點擊吹熄生日蠟燭">
+<div class="candle"><div class="flame" id="flame"></div></div>
+<div class="cake-top"></div><div class="cake-body"></div>
+</div>
+<div id="toast" aria-live="polite">21 歲的願望，準備好了嗎？</div>
+</div>
+</section>
+
+<section id="letter">
+<div class="wrap">
+<div class="eyebrow">One last little surprise</div>
+<h2>有幾句話，想送給妳</h2>
+<p>這不是一封很厲害的信，只是想把趁現在好好地交到妳手上。</p>
+<button class="btn" id="openLetter">拆開這份祝福 ✉</button>
+<div class="letter hidden" id="letterCard">
+<p>生日快樂！柯欣嫻，恭喜妳 21 歲嚕。
+
+希望妳在新的一歲，可以做喜歡的事、聽喜歡的歌，之後可以遇到更多讓妳開心的事。
+
+我知道妳喜歡五月天，所以今年的生日禮物打算做成星空演唱會的感覺。
+希望你會喜歡，在這平凡的一天裡，帶給妳一點點好心情，變成你最好的一天。
+
+從去年惹你生氣後到現在，可以說每天都跟你相處再一起，就算在當兵每天手機打開也會看到你滿滿的訊息真的覺得很讚，每天都可以看到你傳東西給我真的很開心，感覺有你在生活好像多了很多色彩，今年也跟你一起出去玩，一起去看演唱會，這些也是以前都沒有想過的，也很開心好像不管怎樣都有你在，有什麼事情都可以跟你說，希望你月底回來我們還有時間可以多多出去玩。
+
+謝謝妳可以出現在我的人生裡。今天是你的生日(但說不定你早就忘了)希望你未來的日子裡，有很多好事慢慢發生，也希望妳不管走到哪裡，發生什麼事都可以自在地做自己，也記得我會在你旁邊(如果你有理我的話)。
+
+今天就好好享受屬於妳的日子吧。生日快樂！</p>
+<div class="signature">願妳一直有光，也一直有歌。<br>—蘇乙銘</div>
+</div>
+<p style="font-size:.85rem;margin-top:24px">願妳的下一段旅程，也有滿天星光。</p>
+</div>
+</section>
+</main>
+<footer>MADE WITH A LITTLE STARLIGHT · 12.18</footer>
+<script>
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
+let W,H,stars=[];
+function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(180,Math.floor(innerWidth/5))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.25,a:Math.random()*.7+.15,s:Math.random()*.012+.003,p:Math.random()*6.28}));}
+function draw(){ctx.clearRect(0,0,W,H);for(const s of stars){s.p+=s.s;ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fillStyle=`rgba(210,228,255,${s.a*(.65+.35*Math.sin(s.p))})`;ctx.fill();}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+// YouTube IFrame Player API：開啟驚喜時播放《一顆蘋果》，進入蛋糕區時切換《happy·BIRTH·day》。
+const APPLE_VIDEO_ID = 'xBlJz-HvyAU';
+const BIRTHDAY_VIDEO_ID = '_npvwFDJynA';
+let ytPlayer = null;
+let musicStarted = false;
+let birthdaySongStarted = false;
+let playerReady = false;
+let desiredSong = 'apple';
+const dock = document.getElementById('musicDock');
+const statusEl = document.getElementById('musicStatus');
+const toggleEl = document.getElementById('musicToggle');
+const songLink = document.getElementById('songLink');
+function setMusicStatus(text, playing) {
+  statusEl.textContent = text;
+  dock.classList.toggle('playing', !!playing);
+  toggleEl.textContent = playing ? '❚❚ 暫停' : '▶ 播放';
+}
+function songTitle() { return birthdaySongStarted ? '《happy·BIRTH·day》' : '《一顆蘋果》'; }
+function playSong(which) {
+  desiredSong = which;
+  if (!playerReady || !ytPlayer) {
+    setMusicStatus('YouTube 播放器載入中…', false);
+    return;
+  }
+  birthdaySongStarted = which === 'birthday';
+  const videoId = birthdaySongStarted ? BIRTHDAY_VIDEO_ID : APPLE_VIDEO_ID;
+  songLink.href = 'https://www.youtube.com/watch?v=' + videoId;
+  songLink.textContent = '在 YouTube 開啟';
+  setMusicStatus('正在載入 ' + songTitle(), false);
+  ytPlayer.loadVideoById({ videoId: videoId });
+}
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player('ytPlayer', {
+    width: '200',
+    height: '200',
+    videoId: APPLE_VIDEO_ID,
+    playerVars: {
+      autoplay: 0,
+      controls: 1,
+      playsinline: 1,
+      origin: window.location.origin,
+      enablejsapi: 1,
+      rel: 0
+    },
+    events: {
+      onReady: function () {
+        playerReady = true;
+        setMusicStatus('音樂已就緒，點擊「開啟生日驚喜」開始', false);
+        if (musicStarted) playSong(desiredSong);
+      },
+      onStateChange: function (event) {
+        if (event.data === YT.PlayerState.PLAYING) {
+          setMusicStatus('正在播放 ' + songTitle(), true);
+        } else if (event.data === YT.PlayerState.PAUSED) {
+          setMusicStatus(songTitle() + '已暫停', false);
+        } else if (event.data === YT.PlayerState.ENDED) {
+          setMusicStatus(songTitle() + '播放完畢', false);
+        } else if (event.data === YT.PlayerState.BUFFERING) {
+          setMusicStatus('正在載入 ' + songTitle(), false);
+        }
+      },
+      onError: function (event) {
+        const messages = {
+          2: '影片 ID 格式有誤，請檢查網址',
+          5: 'YouTube 播放器發生 HTML5 播放錯誤',
+          100: '影片不存在、已移除或設為私人',
+          101: '這支影片不允許在外部網站嵌入播放',
+          150: '這支影片不允許在外部網站嵌入播放',
+          153: '錯誤 153：請勿用 file:// 雙擊開啟，改用 http://localhost 測試'
+        };
+        setMusicStatus(messages[event.data] || ('YouTube 播放錯誤：' + event.data), false);
+      },
+      onAutoplayBlocked: function () {
+        setMusicStatus('瀏覽器擋下自動播放，請按播放器內的播放鍵', false);
+      }
+    }
+  });
+}
+// 官方 API 會在載入完成後呼叫 onYouTubeIframeAPIReady。
+(function loadYouTubeAPI() {
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onerror = function () { setMusicStatus('YouTube API 載入失敗，請檢查網路', false); };
+  document.head.appendChild(tag);
+})();
+document.getElementById('startBtn').addEventListener('click', function () {
+  musicStarted = true;
+  desiredSong = 'apple';
+  playSong('apple');
+  document.getElementById('ticket').scrollIntoView({ behavior: 'smooth' });
+});
+toggleEl.addEventListener('click', function () {
+  if (!musicStarted) {
+    musicStarted = true;
+    playSong(desiredSong);
+    return;
+  }
+  if (!playerReady || !ytPlayer) {
+    setMusicStatus('YouTube 播放器載入中…', false);
+    return;
+  }
+  const state = ytPlayer.getPlayerState();
+  if (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING) {
+    ytPlayer.pauseVideo();
+  } else {
+    ytPlayer.playVideo();
+  }
+});
+if ('IntersectionObserver' in window) {
+  const cakeObserver = new IntersectionObserver(function (entries) {
+    for (const entry of entries) {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.28 && musicStarted && !birthdaySongStarted) {
+        playSong('birthday');
+        cakeObserver.disconnect();
+        break;
+      }
+    }
+  }, { threshold: [0.28, 0.45] });
+  cakeObserver.observe(document.getElementById('cake'));
+}
+
+document.getElementById('wishBtn').addEventListener('click',()=>{const el=document.getElementById('wishText');el.classList.remove('hidden');el.classList.add('reveal');document.getElementById('wishBtn').textContent='祝福已送達 ✧';});
+let wished=false;
+function makeWish(){if(musicStarted&&!birthdaySongStarted)playSong('birthday');if(wished)return;wished=true;document.getElementById('flame').style.display='none';document.getElementById('toast').textContent='願望已經送往星空。希望妳之後都可以平安、快樂，可以更加做自己想要做的事。';for(let i=0;i<36;i++){const s=document.createElement('span');s.textContent=['✦','✧','⋆','·'][i%4];s.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${25+Math.random()*55}vh;color:${i%2?'#cfe7ff':'#ffe4a3'};font-size:${12+Math.random()*20}px;pointer-events:none;z-index:5;animation:rise 1.8s ease-out forwards`;document.body.appendChild(s);setTimeout(()=>s.remove(),1900)}}
+document.getElementById('cakeBtn').addEventListener('click',makeWish);document.getElementById('cake').addEventListener('click',makeWish);document.getElementById('cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();makeWish()}});
+document.getElementById('openLetter').addEventListener('click',()=>{const card=document.getElementById('letterCard');card.classList.remove('hidden');card.classList.add('reveal');document.getElementById('openLetter').textContent='這份祝福，送給妳';});
+</script>
+</body>
+</html>
