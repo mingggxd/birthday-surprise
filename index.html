@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="scroll-locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,8 @@
 :root{--night:#070b20;--blue:#172b61;--ice:#cfe7ff;--lav:#c5b9ff;--gold:#ffe4a3;--white:#f7f7ff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+body.scroll-locked{overflow:hidden!important;overscroll-behavior:none;touch-action:none}
+html.scroll-locked{overflow:hidden!important;overscroll-behavior:none}
 body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b2d64 0%,#0a102b 45%,#050713 100%);color:var(--white);font-family:ui-sans-serif,system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:hidden}
 button{font:inherit}
 #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -61,35 +63,68 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 #toast{min-height:28px;color:var(--gold);font-size:.95rem}
 @media(max-width:650px){section{min-height:auto;padding:78px 20px}.hero{min-height:100svh}.cards{grid-template-columns:1fr}.card{text-align:center}.ticket{grid-template-columns:1fr}.ticket-side{writing-mode:horizontal-tb;border-left:0;border-top:1px dashed #8daeff88}.ticket-main{padding:22px}.letter{padding:24px}.subtitle{letter-spacing:.04em}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-#ytPlayer {
-    position: fixed !important;
-    width: 1px !important;
-    height: 1px !important;
-    overflow: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    left: -9999px !important;
-    top: 0 !important;
-}
 
-#ytPlayer iframe {
-    width: 200px !important;
-    height: 200px !important;
-}
+/* 第一頁：星空藍 VIP 演唱會門票 */
+.hero-ticket-wrap{perspective:1400px;max-width:760px}
+.hero-eyebrow{margin-bottom:22px;color:#d9e7ff}
+.vip-ticket{position:relative;display:block;width:min(660px,100%);min-height:360px;margin:0 auto;padding:0;border:1px solid #b7d5ffb8;border-radius:22px;overflow:hidden;text-align:left;color:#f7f7ff;cursor:pointer;background:linear-gradient(125deg,#12234e 0%,#1d3676 48%,#090f2d 100%);box-shadow:0 25px 90px #0008,0 0 38px #7ca6ff22;transform-style:preserve-3d;transition:box-shadow .3s,transform .3s;isolation:isolate}
+.vip-ticket:hover{box-shadow:0 28px 100px #0009,0 0 48px #91b7ff55;transform:translateY(-4px)}
+.vip-ticket:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.vip-ticket:before{content:"✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦";position:absolute;inset:12px 15px auto;text-align:center;letter-spacing:.55em;color:#d4e4ff6b;font-size:13px;pointer-events:none}
+.vip-ticket-front,.vip-ticket-back{position:relative;display:flex;min-height:360px;flex-direction:column;align-items:center;justify-content:center;padding:35px 30px 26px;text-align:center;backface-visibility:hidden}
+.vip-ticket-front{background:radial-gradient(ellipse at 50% 45%,#6b91ff20,transparent 55%)}
+.vip-ticket-topline{display:flex;justify-content:space-between;gap:20px;width:100%;font-size:.68rem;letter-spacing:.19em;color:#c7d9ff}
+.vip-ticket-star{font-size:2rem;color:var(--gold);text-shadow:0 0 24px #ffe4a366;margin:13px 0 4px}
+.vip-ticket-kicker{font-size:.72rem;letter-spacing:.28em;color:#d4e2ff}
+.vip-ticket-title{font-size:clamp(2.1rem,6vw,3.8rem);font-weight:800;line-height:1.12;letter-spacing:.06em;margin:15px 0 10px;text-shadow:0 0 30px #9ab8ff30}
+.vip-ticket-title span{color:var(--ice)}
+.vip-ticket-subtitle{font-size:.95rem;color:#d5e1ff;letter-spacing:.08em}
+.vip-ticket-rule{width:65%;height:1px;margin:20px 0 15px;background:linear-gradient(90deg,transparent,#d7e5ffb8,transparent)}
+.vip-ticket-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px;font-size:.7rem;letter-spacing:.13em;color:#ffe4a3}
+.vip-ticket-cta{margin-top:22px;padding:10px 18px;border:1px solid #d6e4ff8c;border-radius:99px;background:#ffffff0b;font-size:.88rem;letter-spacing:.06em}
+.vip-ticket-perforation{position:absolute;right:104px;top:0;bottom:0;border-left:1px dashed #c3d8ff65}
+.vip-ticket-stub{position:absolute;right:0;top:0;bottom:0;width:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#07102a55;color:#dce8ff;writing-mode:vertical-rl;letter-spacing:.18em;font-size:.66rem}
+.vip-ticket-stub span:first-child{font-size:1.4rem;color:var(--gold);font-weight:800;letter-spacing:.1em}
+.vip-ticket-back{position:absolute;inset:0;min-height:360px;transform:rotateY(180deg);background:radial-gradient(ellipse at 50% 35%,#8aaaff2b,transparent 60%),linear-gradient(135deg,#101d48,#243b7a,#080d25)}
+.vip-ticket-back-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;color:var(--ice);letter-spacing:.08em}
+.vip-ticket-back-copy{line-height:2.1;margin-top:15px;color:#e0e8ff;font-size:1rem}
+.vip-ticket-back-date{margin-top:24px;font-size:.72rem;letter-spacing:.24em;color:var(--gold)}
+.vip-ticket.flipping{animation:vipTicketFlip .95s cubic-bezier(.2,.75,.25,1) forwards;pointer-events:none}
+@keyframes vipTicketFlip{0%{transform:rotateY(0) scale(1)}45%{transform:rotateY(90deg) scale(.94)}100%{transform:rotateY(180deg) scale(.9);opacity:0}}
+.hero-hint{margin-top:22px}
+@media(max-width:650px){.vip-ticket,.vip-ticket-front,.vip-ticket-back{min-height:340px}.vip-ticket-front{padding:30px 22px 24px}.vip-ticket-stub{width:70px}.vip-ticket-perforation{right:70px}.vip-ticket-topline{font-size:.58rem;letter-spacing:.1em}.vip-ticket-meta{font-size:.62rem;gap:8px 12px}.vip-ticket-cta{font-size:.78rem}.vip-ticket-title{font-size:clamp(1.9rem,9vw,3rem)}}
+@media(prefers-reduced-motion:reduce){.vip-ticket.flipping{animation:none;opacity:0;transition:opacity .2s}}
+
 </style>
 </head>
-<body>
+<body class="scroll-locked">
 <canvas id="stars" aria-hidden="true"></canvas>
 <main>
 <section class="hero" id="home">
 <div class="glow"></div>
-<div class="wrap">
-<div class="eyebrow">A gift crafted for you</div>
-<div class="date">DECEMBER · 18</div>
-<h1>今晚的星光<br><span style="color:var(--ice)">為妳而亮</span></h1>
-<p class="subtitle">給即將迎接 21 歲的妳，一場小小的星空演唱會。</p>
-<button class="btn" id="startBtn">✦ 開啟生日驚喜 <span aria-hidden="true">→</span></button>
-<div class="hint">建議打開聲音，但這份驚喜不需要音樂也能完整體驗。</div>
+<div class="wrap hero-ticket-wrap">
+<div class="eyebrow hero-eyebrow">A GIFT CRAFTED FOR YOU</div>
+<button class="vip-ticket" id="startBtn" type="button" aria-label="翻開五月天演唱會 VIP 生日邀請卡，開啟生日驚喜">
+  <span class="vip-ticket-front">
+    <span class="vip-ticket-topline"><span>STARLIGHT TOUR</span><span>NO. 1218</span></span>
+    <span class="vip-ticket-star" aria-hidden="true">✦</span>
+    <span class="vip-ticket-kicker">SPECIAL VIP INVITATION</span>
+    <span class="vip-ticket-title">今晚的星光<br><span>為妳而亮</span></span>
+    <span class="vip-ticket-subtitle">給即將迎接 21 歲的妳</span>
+    <span class="vip-ticket-rule"></span>
+    <span class="vip-ticket-meta"><span>DECEMBER · 18</span><span>HAPPY 21ST BIRTHDAY</span></span>
+    <span class="vip-ticket-cta">✦ 點擊翻開邀請卡 <span aria-hidden="true">→</span></span>
+    <span class="vip-ticket-perforation" aria-hidden="true"></span>
+    <span class="vip-ticket-stub"><span>VIP</span><span>ONE NIGHT<br>JUST FOR YOU</span><span>12·18</span></span>
+  </span>
+  <span class="vip-ticket-back" aria-hidden="true">
+    <span class="vip-ticket-star">✧</span>
+    <span class="vip-ticket-back-title">今晚，妳是主角</span>
+    <span class="vip-ticket-back-copy">一場為妳準備的星空演唱會<br>現在，正式開場。</span>
+    <span class="vip-ticket-back-date">HAPPY BIRTHDAY · 21</span>
+  </span>
+</button>
+<p class="hint hero-hint">一張專屬於妳的 VIP 入場券 · 點擊開啟驚喜</p>
 </div>
 </section>
 
@@ -158,7 +193,7 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 </main>
 <footer>
   <div>MADE WITH A LITTLE STARLIGHT · 12.18</div>
-  <div id="musicStatus" aria-live="polite">生日背景音樂將在你開啟驚喜後播放</div>
+  <div id="musicStatus" aria-live="polite">網站載入時會嘗試自動播放《一顆蘋果》</div>
   <div id="ytPlayer" aria-label="YouTube 音樂播放器"></div>
 </footer>
 <script>
@@ -171,10 +206,12 @@ addEventListener('resize',resize);resize();draw();
 const APPLE_VIDEO_ID = 'xBlJz-HvyAU';
 const BIRTHDAY_VIDEO_ID = '_npvwFDJynA';
 let ytPlayer = null;
-let musicStarted = false;
+let musicStarted = true; // 網站載入後立即嘗試自動播放；若瀏覽器阻擋，點 VIP 卡片即可啟動
 let birthdaySongStarted = false;
 let playerReady = false;
 let desiredSong = 'apple';
+let pendingSeekSeconds = null;
+let pendingSeekVideoId = null;
 const statusEl = document.getElementById('musicStatus');
 function setMusicStatus(text, playing) {
   statusEl.textContent = text;
@@ -190,7 +227,10 @@ function playSong(which) {
   const videoId = birthdaySongStarted ? BIRTHDAY_VIDEO_ID : APPLE_VIDEO_ID;
   setMusicStatus('正在載入 ' + songTitle(), false);
   const startSeconds = birthdaySongStarted ? 43 : 28;
-  ytPlayer.loadVideoById({ videoId: videoId, startSeconds: startSeconds ,suggestedQuality: "default"});
+  // Some embeds begin at 0 despite startSeconds; seek again after playback actually starts.
+  pendingSeekSeconds = startSeconds;
+  pendingSeekVideoId = videoId;
+  ytPlayer.loadVideoById({ videoId: videoId, startSeconds: startSeconds });
 }
 function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player('ytPlayer', {
@@ -198,7 +238,7 @@ function onYouTubeIframeAPIReady() {
     height: '200',
     videoId: APPLE_VIDEO_ID,
     playerVars: {
-      autoplay: 0,
+      autoplay: 1,
       controls: 1,
       playsinline: 1,
       origin: window.location.origin,
@@ -208,11 +248,16 @@ function onYouTubeIframeAPIReady() {
     events: {
       onReady: function () {
         playerReady = true;
-        setMusicStatus('音樂已就緒，點擊「開啟生日驚喜」開始', false);
-        if (musicStarted) playSong(desiredSong);
+        setMusicStatus('正在嘗試自動播放《一顆蘋果》…', false);
+        if (musicStarted) playSong('apple');
       },
       onStateChange: function (event) {
         if (event.data === YT.PlayerState.PLAYING) {
+          if (pendingSeekSeconds !== null && pendingSeekVideoId === ytPlayer.getVideoUrl().split('v=')[1]?.split('&')[0]) {
+            const target = pendingSeekSeconds;
+            pendingSeekSeconds = null;
+            if (ytPlayer.getCurrentTime() < target - 2) ytPlayer.seekTo(target, true);
+          }
           setMusicStatus('正在播放 ' + songTitle(), true);
         } else if (event.data === YT.PlayerState.PAUSED) {
           setMusicStatus(songTitle() + '已暫停', false);
@@ -247,11 +292,35 @@ function onYouTubeIframeAPIReady() {
   document.head.appendChild(tag);
 })();
 document.getElementById('startBtn').addEventListener('click', function () {
+  const inviteCard = this;
+  if (inviteCard.classList.contains('flipping')) return;
+  // 若瀏覽器阻擋載入時的自動播放，點擊卡片會以使用者手勢再次啟動音樂。
   musicStarted = true;
   desiredSong = 'apple';
   playSong('apple');
-  document.getElementById('ticket').scrollIntoView({ behavior: 'smooth' });
+  inviteCard.classList.add('flipping');
+  window.setTimeout(function () {
+    // 動畫結束後才解除捲動鎖定，並帶到下一個區段。
+    document.documentElement.classList.remove('scroll-locked');
+    document.body.classList.remove('scroll-locked');
+    document.getElementById('ticket').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 950);
 });
+
+// 第一頁尚未點擊前，阻止滑鼠滾輪、觸控滑動與翻頁按鍵往下瀏覽。
+window.addEventListener('wheel', function (event) {
+  if (document.documentElement.classList.contains('scroll-locked')) event.preventDefault();
+}, { passive: false });
+window.addEventListener('touchmove', function (event) {
+  if (document.documentElement.classList.contains('scroll-locked')) event.preventDefault();
+}, { passive: false });
+window.addEventListener('keydown', function (event) {
+  if (!document.documentElement.classList.contains('scroll-locked')) return;
+  const scrollKeys = ['ArrowDown', 'PageDown', ' ', 'End'];
+  if (scrollKeys.includes(event.key) && !(event.target instanceof HTMLButtonElement && event.key === ' ')) {
+    event.preventDefault();
+  }
+}, { passive: false });
 if ('IntersectionObserver' in window) {
   const cakeObserver = new IntersectionObserver(function (entries) {
     for (const entry of entries) {
@@ -270,13 +339,6 @@ let wished=false;
 function makeWish(){if(musicStarted&&!birthdaySongStarted)playSong('birthday');if(wished)return;wished=true;document.getElementById('flame').style.display='none';document.getElementById('toast').textContent='願望已經送往星空。希望妳之後都可以平安、快樂，可以更加做自己想要做的事。';for(let i=0;i<36;i++){const s=document.createElement('span');s.textContent=['✦','✧','⋆','·'][i%4];s.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${25+Math.random()*55}vh;color:${i%2?'#cfe7ff':'#ffe4a3'};font-size:${12+Math.random()*20}px;pointer-events:none;z-index:5;animation:rise 1.8s ease-out forwards`;document.body.appendChild(s);setTimeout(()=>s.remove(),1900)}}
 document.getElementById('cakeBtn').addEventListener('click',makeWish);document.getElementById('cake').addEventListener('click',makeWish);document.getElementById('cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();makeWish()}});
 document.getElementById('openLetter').addEventListener('click',()=>{const card=document.getElementById('letterCard');card.classList.remove('hidden');card.classList.add('reveal');document.getElementById('openLetter').textContent='這份祝福，送給妳';});
-if ('scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
-}
-
-window.addEventListener('load', function () {
-  window.scrollTo(0, 0);
-});
 </script>
 </body>
 </html>
