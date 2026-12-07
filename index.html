@@ -175,7 +175,7 @@ function playSong(which) {
   const videoId = birthdaySongStarted ? BIRTHDAY_VIDEO_ID : APPLE_VIDEO_ID;
   setMusicStatus('正在載入 ' + songTitle(), false);
   const startSeconds = birthdaySongStarted ? 43 : 28;
-  ytPlayer.loadVideoById({ videoId: videoId, startSeconds: startSeconds });
+  ytPlayer.loadVideoById({ videoId: videoId, startSeconds: startSeconds ,suggestedQuality: "default"});
 }
 function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player('ytPlayer', {
