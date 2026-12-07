@@ -51,16 +51,9 @@ p{line-height:1.95;color:#d9e2ff;font-size:1.04rem}
 .letter{max-width:680px;margin:25px auto 0;text-align:left;padding:clamp(24px,5vw,44px);border:1px solid #d9c9ff55;border-radius:20px;background:linear-gradient(145deg,#fffefa12,#aabfff08);box-shadow:0 20px 70px #0003}
 .letter p{white-space:pre-line}
 .signature{text-align:right;color:var(--gold);margin-top:24px}
-#musicDock{position:fixed;right:14px;bottom:14px;z-index:10;width:232px;padding:10px;border:1px solid #8daeff66;border-radius:14px;background:rgba(5,10,30,.9);backdrop-filter:blur(12px);box-shadow:0 8px 30px #0005;font-size:.78rem}
-.music-label{display:flex;align-items:center;gap:7px;margin-bottom:7px;color:#d9e2ff;min-height:18px}
-.music-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#8292c0}
-#musicDock.playing .music-dot{background:#ffe4a3;box-shadow:0 0 10px #ffe4a3}
-#ytPlayer{width:200px;height:200px;overflow:hidden;border-radius:8px;background:#090d20}
+#ytPlayer{width:200px;height:200px;margin:14px auto 0;overflow:hidden;border-radius:7px;background:#090d20}
 #ytPlayer iframe{width:200px;height:200px;border:0}
-.music-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
-.music-actions button,.music-actions a{font:inherit;color:#f7f7ff;background:#ffffff12;border:1px solid #8daeff55;border-radius:999px;padding:6px 9px;text-decoration:none;cursor:pointer}
-.music-actions a{color:#cfe7ff}
-@media(max-width:650px){#musicDock{right:8px;bottom:8px;width:220px;padding:8px}.music-actions button,.music-actions a{padding:5px 7px;font-size:.72rem}}
+#musicStatus{font-size:.78rem;color:#9eafd9;text-align:center;min-height:1.4em}
 footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 .hidden{display:none!important}
 .reveal{animation:rise .8s both}
@@ -72,14 +65,6 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
-<div id="musicDock" aria-live="polite" aria-label="生日背景音樂">
-  <div class="music-label"><span class="music-dot"></span><span id="musicStatus">音樂尚未開始</span></div>
-  <div id="ytPlayer" aria-label="YouTube 音樂播放器"></div>
-  <div class="music-actions">
-    <button type="button" id="musicToggle" aria-label="播放或暫停音樂">▶ 播放</button>
-    <a id="songLink" href="https://www.youtube.com/watch?v=xBlJz-HvyAU" target="_blank" rel="noopener">在 YouTube 開啟</a>
-  </div>
-</div>
 <main>
 <section class="hero" id="home">
 <div class="glow"></div>
@@ -156,7 +141,11 @@ footer{text-align:center;padding:35px 20px 55px;color:#8292c0;font-size:.82rem}
 </div>
 </section>
 </main>
-<footer>MADE WITH A LITTLE STARLIGHT · 12.18</footer>
+<footer>
+  <div>MADE WITH A LITTLE STARLIGHT · 12.18</div>
+  <div id="musicStatus" aria-live="polite">生日背景音樂將在你開啟驚喜後播放</div>
+  <div id="ytPlayer" aria-label="YouTube 音樂播放器"></div>
+</footer>
 <script>
 const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
 let W,H,stars=[];
@@ -171,14 +160,9 @@ let musicStarted = false;
 let birthdaySongStarted = false;
 let playerReady = false;
 let desiredSong = 'apple';
-const dock = document.getElementById('musicDock');
 const statusEl = document.getElementById('musicStatus');
-const toggleEl = document.getElementById('musicToggle');
-const songLink = document.getElementById('songLink');
 function setMusicStatus(text, playing) {
   statusEl.textContent = text;
-  dock.classList.toggle('playing', !!playing);
-  toggleEl.textContent = playing ? '❚❚ 暫停' : '▶ 播放';
 }
 function songTitle() { return birthdaySongStarted ? '《happy·BIRTH·day》' : '《一顆蘋果》'; }
 function playSong(which) {
@@ -189,10 +173,9 @@ function playSong(which) {
   }
   birthdaySongStarted = which === 'birthday';
   const videoId = birthdaySongStarted ? BIRTHDAY_VIDEO_ID : APPLE_VIDEO_ID;
-  songLink.href = 'https://www.youtube.com/watch?v=' + videoId;
-  songLink.textContent = '在 YouTube 開啟';
   setMusicStatus('正在載入 ' + songTitle(), false);
-  ytPlayer.loadVideoById({ videoId: videoId });
+  const startSeconds = birthdaySongStarted ? 43 : 28;
+  ytPlayer.loadVideoById({ videoId: videoId, startSeconds: startSeconds });
 }
 function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player('ytPlayer', {
@@ -253,23 +236,6 @@ document.getElementById('startBtn').addEventListener('click', function () {
   desiredSong = 'apple';
   playSong('apple');
   document.getElementById('ticket').scrollIntoView({ behavior: 'smooth' });
-});
-toggleEl.addEventListener('click', function () {
-  if (!musicStarted) {
-    musicStarted = true;
-    playSong(desiredSong);
-    return;
-  }
-  if (!playerReady || !ytPlayer) {
-    setMusicStatus('YouTube 播放器載入中…', false);
-    return;
-  }
-  const state = ytPlayer.getPlayerState();
-  if (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING) {
-    ytPlayer.pauseVideo();
-  } else {
-    ytPlayer.playVideo();
-  }
 });
 if ('IntersectionObserver' in window) {
   const cakeObserver = new IntersectionObserver(function (entries) {
