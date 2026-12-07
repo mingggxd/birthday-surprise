@@ -270,6 +270,13 @@ let wished=false;
 function makeWish(){if(musicStarted&&!birthdaySongStarted)playSong('birthday');if(wished)return;wished=true;document.getElementById('flame').style.display='none';document.getElementById('toast').textContent='願望已經送往星空。希望妳之後都可以平安、快樂，可以更加做自己想要做的事。';for(let i=0;i<36;i++){const s=document.createElement('span');s.textContent=['✦','✧','⋆','·'][i%4];s.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${25+Math.random()*55}vh;color:${i%2?'#cfe7ff':'#ffe4a3'};font-size:${12+Math.random()*20}px;pointer-events:none;z-index:5;animation:rise 1.8s ease-out forwards`;document.body.appendChild(s);setTimeout(()=>s.remove(),1900)}}
 document.getElementById('cakeBtn').addEventListener('click',makeWish);document.getElementById('cake').addEventListener('click',makeWish);document.getElementById('cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();makeWish()}});
 document.getElementById('openLetter').addEventListener('click',()=>{const card=document.getElementById('letterCard');card.classList.remove('hidden');card.classList.add('reveal');document.getElementById('openLetter').textContent='這份祝福，送給妳';});
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+window.addEventListener('load', function () {
+  window.scrollTo(0, 0);
+});
 </script>
 </body>
 </html>
